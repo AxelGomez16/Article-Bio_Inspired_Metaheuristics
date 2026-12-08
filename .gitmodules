@@ -1,0 +1,3 @@
+[submodule "scripts/Metaheuristics_Algorithms"]
+	path = scripts/Metaheuristics_Algorithms
+	url = git@github.com:AxelGomez16/Metaheuristics_Algorithms.git
