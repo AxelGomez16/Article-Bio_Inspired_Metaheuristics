@@ -1,5 +1,32 @@
 \section*{Results}
 
+To evaluate the performance of the bio-inspired metaheuristics on the sheep body weight estimation problem, each algorithm was executed over $5$ independent runs using a population size of $N = 20$ search agents and $T = 100$ iterations, optimizing the seven linear biometric coefficients ($a_1, \dots, a_7 \in [0, 1]$) to minimize the Root Mean Square Error (RMSE). For PSO, the inertia weight was linearly decreased from $w_{\max} = 0.9$ to $w_{\min} = 0.4$ with $c_1 = c_2 = 2.0$.
+
+Figure~\ref{fig:gwo_pso_convergence} compares the mean best-so-far RMSE convergence curves and standard deviation bands obtained by GWO and PSO across iterations. Both algorithms rapidly reduce the estimation error during the initial iterations and stabilize near an RMSE of $5.4\text{--}5.5\text{ kg}$. Notably, PSO exhibits a steeper initial drop during the first three iterations due to its velocity-driven search and global attraction toward $\mathbf{gbest}$, whereas GWO converges slightly more gradually but achieves a lower and more consistent final error.
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/gwo_pso_convergence.pdf}
+  \caption{Mean best-so-far RMSE convergence curves and standard deviation bands ($\pm 1\,\text{SD}$) for GWO and PSO on the sheep body weight estimation dataset over 5 independent runs ($N = 20$, $T = 100$).}
+  \label{fig:gwo_pso_convergence}
+\end{figure}
+
+Table~\ref{tab:rmse_comparison} summarizes the final RMSE statistics across runs. GWO achieved the lowest mean RMSE ($5.4040\text{ kg}$), best single-run error ($5.3386\text{ kg}$), and smallest standard deviation ($0.0469\text{ kg}$), demonstrating higher stability across runs. PSO attained a competitive best RMSE ($5.4372\text{ kg}$) and a mean RMSE of $5.5130\text{ kg}$, with slightly higher dispersion ($0.1093\text{ kg}$) attributable to occasional convergence toward boundary local optima.
+
+\begin{table}[tbhp]
+  \centering
+  \caption{Final RMSE comparison (in kg) between metaheuristic algorithms for sheep body weight estimation over 5 independent runs ($N = 20$, $T = 100$).}
+  \label{tab:rmse_comparison}
+  \begin{tabular}{lcccc}
+    \hline
+    Algorithm & Best & Mean & Worst & Std \\
+    \hline
+    GWO & 5.3386 & 5.4040 & 5.4681 & 0.0469 \\
+    PSO & 5.4372 & 5.5130 & 5.7258 & 0.1093 \\
+    \hline
+  \end{tabular}
+\end{table}
+
 .
 
 \begin{figure}%[tbhp]

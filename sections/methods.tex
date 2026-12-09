@@ -65,22 +65,32 @@ Figure \ref{fig:FlowChart_CSA} shows a flowchart of CSA.
 
 
 \subsection*{Particle Swarm Optimization (PSO)}
-  Figure \ref{fig:FlowChart_PSO} shows a flowchart of PSO.
+Introduced by Kennedy and Eberhart \cite{kennedy1995particle}, this population-based swarm intelligence metaheuristic is inspired by the collective foraging and social navigation behavior of bird flocks and fish schools. In PSO, a swarm of $N$ candidate solutions, called \emph{particles}, explores a $D$-dimensional search space. Each particle $i \in \{1, \dots, N\}$ is characterized at iteration $t$ by its position vector $\mathbf{x}_i^{(t)} = (x_{i,1}^{(t)}, \dots, x_{i,D}^{(t)})$ and its velocity vector $\mathbf{v}_i^{(t)} = (v_{i,1}^{(t)}, \dots, v_{i,D}^{(t)})$.
 
-  \begin{figure}[tbhp]
-    \centering
-    \includegraphics[width=.8\linewidth]{figures/PSO/flowchart_PSO.pdf}
-    \caption{Flowchart of Particle Swarm Optimization \cite{cuevas2021matlab}}
-    \label{fig:FlowChart_PSO}
-  \end{figure}
+Throughout the search process, every particle retains memory of its personal best position found so far, denoted as $\mathbf{pbest}_i^{(t)}$, while the swarm as a whole shares the global best position discovered across all particles, denoted as $\mathbf{gbest}^{(t)}$. At each iteration $t$, the velocity and position of particle $i$ in dimension $d \in \{1, \dots, D\}$ are updated according to:
+\begin{equation}
+  \begin{split}
+    v_{i,d}^{(t+1)} = w^{(t)} v_{i,d}^{(t)} &+ c_1 r_1 \left(\mathrm{pbest}_{i,d}^{(t)} - x_{i,d}^{(t)}\right) \\
+    &+ c_2 r_2 \left(\mathrm{gbest}_d^{(t)} - x_{i,d}^{(t)}\right),
+  \end{split}
+  \label{eq:pso_velocity}
+\end{equation}
+\begin{equation}
+  x_{i,d}^{(t+1)} = x_{i,d}^{(t)} + v_{i,d}^{(t+1)},
+  \label{eq:pso_position}
+\end{equation}
+where $c_1$ and $c_2$ are the cognitive and social acceleration coefficients, respectively; $r_1, r_2 \sim \mathcal{U}(0, 1)$ are independent uniformly distributed random numbers that introduce stochastic exploration; and $w^{(t)}$ is the inertia weight that regulates the trade-off between global exploration and local exploitation \cite{shi1998modified}. To promote broad exploration during the early iterations and fine-grained convergence near the end of the search, $w^{(t)}$ decreases linearly over the maximum number of iterations $T$:
+\begin{equation}
+  w^{(t)} = w_{\max} - \frac{(w_{\max} - w_{\min}) \, t}{T - 1},
+  \label{eq:pso_inertia}
+\end{equation}
+with $w_{\max} = 0.9$ and $w_{\min} = 0.4$. To prevent particle divergence and guarantee feasible solutions within the parameter bounds $[l_d, u_d]$, velocities are clamped to $[-v_{\max,d}, v_{\max,d}]$ where $v_{\max,d} = 0.2\,(u_d - l_d)$, and updated positions are clipped to $[l_d, u_d]$.
 
+The overall execution workflow of PSO is illustrated in Fig.~\ref{fig:FlowChart_PSO}: after configuring parameters and randomly initializing positions and velocities, the objective function (RMSE) is evaluated for all particles to record the initial $\mathbf{pbest}_i$ and $\mathbf{gbest}$. The swarm then iteratively updates velocities (\eqref{eq:pso_velocity}), positions (\eqref{eq:pso_position}), fitness values, and memory vectors until the maximum number of iterations is reached.
 
-
-
-
-
-The idea is \cite{shehadeh2025bombardier}
-
-
-
-
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=.8\linewidth]{PSO/FlowChart_PSO.pdf}
+  \caption{Flowchart of Particle Swarm Optimization \cite{cuevas2021matlab}.}
+  \label{fig:FlowChart_PSO}
+\end{figure}
