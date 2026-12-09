@@ -20,6 +20,6 @@
 *.run.xml
 logs/
 .idea/
-*.pdf
+
 
 __pycache__/

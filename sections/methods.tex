@@ -1,6 +1,27 @@
-\section*{The Body Weight Estimation Method}
 
-.
+
+\section*{Estimación del peso corporal mediante PSO y mediciones Kinect}
+\label{sec:pso-kinect}
+
+\subsection*{Datos y variables}
+
+Se utilizó el archivo \texttt{Datos\_reales\_kinect.csv}, integrado por 56 registros.
+La variable objetivo fue \texttt{Peso}. Como variables predictoras se seleccionaron
+exclusivamente las diez mediciones obtenidas mediante Kinect:
+altura a la cruz, altura a la anca, largo del cuerpo, largo del cuerpo diagonal,
+largo del cuerpo total, longitud del arco torácico, profundidad de costilla,
+profundidad de anca, longitud del arco abdominal y área. Los identificadores y
+las mediciones manuales etiquetadas como reales no se utilizaron como predictores.
+
+Los registros incompletos en las variables seleccionadas se eliminan durante la
+ejecución del programa. En el archivo analizado se encontraron 56 registros
+completos para las variables utilizadas. Se dividieron los datos en entrenamiento
+(80\%) y prueba (20\%), mediante una partición reproducible con semilla 42.
+Las variables predictoras y la variable objetivo se estandarizaron; los parámetros
+de estandarización se estimaron únicamente con el conjunto de entrenamiento y
+después se aplicaron al conjunto de prueba.
+
+
 
 
 \section*{Metaheuristic Algorithms}
@@ -32,54 +53,93 @@
 \subsection*{ Artificial Bee Colony (ABC)}
   Figure \ref{fig:FlowChart_ABC} shows a flowchart of ABC.
 
-  \begin{figure}[tbhp]
-    \centering
-    \includegraphics[width=.8\linewidth]{figures/ABC/flowchart_ABC.pdf}
-    \caption{Flowchart of Artificial Bee Colony \cite{cuevas2021matlab}}
-    \label{fig:FlowChart_ABC}
-  \end{figure}
+  % \begin{figure}[tbhp]
+  %   \centering
+  %   \includegraphics[width=.8\linewidth]{figures/ABC/flowchart_ABC.pdf}
+  %   \caption{Flowchart of Artificial Bee Colony \cite{cuevas2021matlab}}
+  %   \label{fig:FlowChart_ABC}
+  % \end{figure}
 
 
 \subsection*{Crow Search Algorithm  (CSA)}
 Figure \ref{fig:FlowChart_CSA} shows a flowchart of CSA.
 
-  \begin{figure}[tbhp]
-    \centering
-    \includegraphics[width=.8\linewidth]{figures/CSA/flowchart_CSA.pdf}
-    \caption{Flowchart of Crow Search Algorithm \cite{cuevas2021matlab}}
-    \label{fig:FlowChart_CSA}
-  \end{figure}
+  % \begin{figure}[tbhp]
+  %   \centering
+  %   \includegraphics[width=.8\linewidth]{figures/CSA/flowchart_CSA.pdf}
+  %   \caption{Flowchart of Crow Search Algorithm \cite{cuevas2021matlab}}
+  %   \label{fig:FlowChart_CSA}
+  % \end{figure}
 
 
 
 \subsection*{Grey Wolf Optimizer (GWO)} 
   Figure \ref{fig:FlowChart_GWO} shows a flowchart of GWO.
 
-  \begin{figure}[tbhp]
-    \centering
-    \includegraphics[width=.8\linewidth]{figures/GWO/flowchart_GWO.pdf}
-    \caption{Flowchart of Grey Wolf Optimizer \cite{cuevas2021matlab}}
-    \label{fig:FlowChart_GWO}
-  \end{figure}
+
+
+  % \begin{figure}[tbhp]
+  %   \centering
+  %   \includegraphics[width=.8\linewidth]{figures/GWO/flowchart_GWO.pdf}
+  %   \caption{Flowchart of Grey Wolf Optimizer \cite{cuevas2021matlab}}
+  %   \label{fig:FlowChart_GWO}
+  % \end{figure}
 
 
 
-\subsection*{Particle Swarm Optimization (PSO)}
-  Figure \ref{fig:FlowChart_PSO} shows a flowchart of PSO.
+\subsection*{Modelo de optimización por enjambre de partículas}
 
-  \begin{figure}[tbhp]
-    \centering
-    \includegraphics[width=.8\linewidth]{figures/PSO/flowchart_PSO.pdf}
-    \caption{Flowchart of Particle Swarm Optimization \cite{cuevas2021matlab}}
-    \label{fig:FlowChart_PSO}
-  \end{figure}
+El algoritmo Particle Swarm Optimization (PSO) se empleó para encontrar el
+intercepto y los coeficientes de un modelo lineal que estime el peso a partir
+de las mediciones Kinect estandarizadas. Cada partícula representa una solución
+candidata formada por un intercepto y diez coeficientes. La función objetivo
+minimiza el error cuadrático medio en entrenamiento e incorpora una penalización
+$L_2$ pequeña sobre los coeficientes:
 
+\[
+J(\boldsymbol{\theta}) =
+\frac{1}{N}\sum_{i=1}^{N}
+\left(\hat{y}_i-y_i\right)^2
++\lambda\sum_{j=1}^{p}\beta_j^2,
+\]
 
+donde $N$ es el número de observaciones de entrenamiento, $p=10$ es el número
+de mediciones Kinect, $\hat{y}_i$ es el peso estimado estandarizado, $y_i$ es el
+peso observado estandarizado, $\beta_j$ son los coeficientes y
+$\lambda=10^{-4}$.
 
+La actualización de velocidad y posición de cada partícula se expresa como:
 
+\[
+\mathbf{v}_i^{t+1} =
+\omega\mathbf{v}_i^t+
+c_1r_1(\mathbf{p}_i-\mathbf{x}_i^t)+
+c_2r_2(\mathbf{g}-\mathbf{x}_i^t),
+\]
+\[
+\mathbf{x}_i^{t+1}=\mathbf{x}_i^t+\mathbf{v}_i^{t+1},
+\]
 
+donde $\mathbf{x}_i$ y $\mathbf{v}_i$ representan la posición y velocidad de la
+partícula $i$, $\mathbf{p}_i$ es su mejor posición individual y $\mathbf{g}$ es
+la mejor posición global del enjambre. Los valores aleatorios $r_1$ y $r_2$
+se generan en el intervalo $[0,1]$.
 
-The idea is \cite{shehadeh2025bombardier}
+Se configuraron 40 partículas y 400 iteraciones, con factor de inercia
+$\omega=0.7298$ y constantes de aceleración $c_1=c_2=1.49618$. Las posiciones
+se limitaron al intervalo $[-5,5]$. La semilla aleatoria fue 42 para permitir
+la reproducción del experimento. El procedimiento sigue las etapas generales
+del diagrama de flujo PSO: inicialización, evaluación, actualización de mejores
+soluciones individuales y global, actualización de velocidad y posición, y
+repetición hasta alcanzar el criterio de terminación.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/PSO/FlowChart_PSO.pdf}
+  \caption{Diagrama de flujo general del algoritmo PSO.}
+  \label{fig:flowchart-pso-kinect}
+\end{figure}
+
 
 
 
