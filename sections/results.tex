@@ -1,43 +1,61 @@
 \section*{Results}
 
-.
+
+\subsection*{Evaluación del modelo}
+
+Una vez finalizada la optimización, las predicciones se transformaron a la
+escala original de peso y se evaluaron en el conjunto de prueba, que no intervino
+en la optimización. Se calcularon la raíz del error cuadrático medio (RMSE),
+el error absoluto medio (MAE) y el coeficiente de determinación ($R^2$).
+Como referencia comparativa se ajustó una regresión lineal ordinaria con el
+mismo conjunto de entrenamiento y las mismas variables.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Desempeño en el conjunto de prueba para la estimación del peso.}
+    \label{tab:pso_kinect_metricas}
+    \begin{tabular}{lrrr}
+    \hline
+    Método & RMSE & MAE & $R^2$ \\\\
+    \hline
+    PSO & 3.293 & 2.513 & 0.824 \\
+    Regresión lineal & 3.294 & 2.512 & 0.824 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+
+La Figura \ref{fig:pso-convergencia-kinect} muestra la evolución de la mejor
+función objetivo encontrada por el enjambre. La Figura
+\ref{fig:pso-observado-estimado-kinect} compara los pesos observados y estimados
+por PSO en el conjunto de prueba.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/PSO/convergencia_pso.pdf}
+  \caption{Convergencia de la función objetivo del PSO durante el entrenamiento.}
+  \label{fig:pso-convergencia-kinect}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figures/PSO/observado_vs_estimado.pdf}
+  \caption{Comparación entre el peso observado y el estimado por PSO en el conjunto de prueba.}
+  \label{fig:pso-observado-estimado-kinect}
+\end{figure}
+
+Los resultados corresponden a una única partición aleatoria de entrenamiento y
+prueba. Por tanto, describen el desempeño en esa partición y no constituyen por
+sí solos una estimación de generalización robusta. Para una evaluación posterior
+se recomienda complementar este experimento con validación cruzada repetida o
+con una validación externa independiente.
+
+
 
 \begin{figure}%[tbhp]
 \centering
-\includegraphics[width=.8\linewidth]{Results/gwo_convergence.pdf}
+\includegraphics[width=.8\linewidth]{GWO/gwo_convergence.pdf}
 \caption{Placeholder image with a long example caption to show justification setting.}
 \label{fig:computerNo}
 \end{figure}
 
-.
-
-Figure \ref{fig:computerNo} shows an example
-
-
-
-\vspace{1em}
-\begin{table}[htp]
-\begin{center}
-\caption[Example results table]{Example results table, following the same layout used across my thesis chapters. Placeholder values.}
-\label{tab:example}
-\begin{tabular}{clclc}
-\hline
-Method &  & Metric &  & Value \\ \hline
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-Baseline & & Accuracy & & 87.2\% \\
-
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-Proposed & & Accuracy & & 94.6\% \\
-
-\multicolumn{1}{l}{} & & \multicolumn{1}{l}{} & & \multicolumn{1}{l}{} \\
-
-Proposed & & Latency (ms) & & 12.4 \\
-
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-Table \ref{tab:example} shows an example
