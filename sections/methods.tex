@@ -61,15 +61,38 @@ después se aplicaron al conjunto de prueba.
   % \end{figure}
 
 
-\subsection*{Crow Search Algorithm  (CSA)}
-Figure \ref{fig:FlowChart_CSA} shows a flowchart of CSA.
+\subsection*{Crow Search Algorithm (CSA)}
+Introduced by Askarzadeh \cite{askarzadeh2016novel}, this population-based swarm intelligence metaheuristic is inspired by the intelligent food-hiding and pilfering behavior of crows. Crows are capable of memorizing the locations where they hide excess food and retrieving it later; moreover, they observe other flock members to steal their hidden food, while also taking precautions when they suspect they are being followed.
 
-  % \begin{figure}[tbhp]
-  %   \centering
-  %   \includegraphics[width=.8\linewidth]{figures/CSA/flowchart_CSA.pdf}
-  %   \caption{Flowchart of Crow Search Algorithm \cite{cuevas2021matlab}}
-  %   \label{fig:FlowChart_CSA}
-  % \end{figure}
+In CSA, a flock of $N$ crows explores a $D$-dimensional search space. At iteration $t$, each crow $i \in \{1, \dots, N\}$ is defined by its current position $\mathbf{x}_i^{(t)} = (x_{i,1}^{(t)}, \dots, x_{i,D}^{(t)})$ and its memory vector $\mathbf{m}_i^{(t)}$, which stores the best hiding place (solution) discovered by crow $i$ up to iteration $t$. At each iteration, crow $i$ randomly selects another crow $j \neq i$ to follow and updates its position according to two possible behavioral states controlled by the awareness probability ($AP \in [0, 1]$):
+\begin{equation}
+  \mathbf{x}_i^{(t+1)} =
+  \begin{cases}
+    \mathbf{x}_i^{(t)} + r_i \cdot fl \cdot \left(\mathbf{m}_j^{(t)} - \mathbf{x}_i^{(t)}\right), & \text{if } r_j \ge AP, \\[4pt]
+    \text{a random position in } [\mathbf{l}, \mathbf{u}], & \text{otherwise},
+  \end{cases}
+  \label{eq:csa_position}
+\end{equation}
+where $r_i, r_j \sim \mathcal{U}(0, 1)$ are independent uniform random numbers and $fl > 0$ is the flight length parameter. The first case ($r_j \ge AP$) corresponds to the \emph{pursuit behavior}, in which crow $j$ does not notice it is being followed and crow $i$ approaches the hiding place $\mathbf{m}_j^{(t)}$; small values of $fl$ favor local exploitation, whereas larger values ($fl > 1$) promote global exploration. The second case ($r_j < AP$) represents the \emph{evasion behavior}, in which crow $j$ realizes it is being followed and misleads crow $i$ toward a random position in the search space $[\mathbf{l}, \mathbf{u}]$.
+
+A newly generated position $\mathbf{x}_i^{(t+1)}$ is accepted only if it lies within the feasible bounds $[\mathbf{l}, \mathbf{u}]$; otherwise, the crow retains its previous position. After evaluating the objective function (RMSE) at the updated positions, each crow updates its memory whenever the new position yields a better fitness value:
+\begin{equation}
+  \mathbf{m}_i^{(t+1)} =
+  \begin{cases}
+    \mathbf{x}_i^{(t+1)}, & \text{if } f\!\left(\mathbf{x}_i^{(t+1)}\right) \text{ is better than } f\!\left(\mathbf{m}_i^{(t)}\right), \\[4pt]
+    \mathbf{m}_i^{(t)}, & \text{otherwise}.
+  \end{cases}
+  \label{eq:csa_memory}
+\end{equation}
+
+In this study, CSA was configured with $N = 20$ crows, $T = 100$ iterations, $AP = 0.1$, and $fl = 2.0$. Figure~\ref{fig:FlowChart_CSA} summarizes the complete workflow of the algorithm, illustrating the initialization stage, the decision between pursuit and evasion behaviors, and the iterative stopping criterion.
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=.8\linewidth]{CSA/FlowChart_CSA.pdf}
+  \caption{Flowchart of Crow Search Algorithm \cite{cuevas2021matlab}.}
+  \label{fig:FlowChart_CSA}
+\end{figure}
 
 
 

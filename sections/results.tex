@@ -50,7 +50,33 @@ sí solos una estimación de generalización robusta. Para una evaluación poste
 se recomienda complementar este experimento con validación cruzada repetida o
 con una validación externa independiente.
 
+\subsection*{Comparative Convergence of GWO, PSO, and CSA}
 
+To compare the convergence behavior under identical experimental conditions, GWO, PSO, and CSA were evaluated over $5$ independent runs using $N = 20$ search agents and $T = 100$ iterations to optimize the seven linear Kinect biometric coefficients ($a_1, \dots, a_7 \in [0, 1]$) by minimizing RMSE. Figure~\ref{fig:gwo_pso_csa_convergence} depicts the mean best-so-far RMSE convergence curves and standard deviation bands ($\pm 1\,\text{SD}$), while Table~\ref{tab:gwo_pso_csa_rmse} summarizes the final error statistics.
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/gwo_pso_csa_convergence.pdf}
+  \caption{Mean best-so-far RMSE convergence curves and standard deviation bands ($\pm 1\,\text{SD}$) for GWO, PSO, and CSA on the sheep body weight estimation dataset over 5 independent runs ($N = 20$, $T = 100$).}
+  \label{fig:gwo_pso_csa_convergence}
+\end{figure}
+
+\begin{table}[tbhp]
+  \centering
+  \caption{Final RMSE comparison (in kg) between GWO, PSO, and CSA for sheep body weight estimation over 5 independent runs ($N = 20$, $T = 100$).}
+  \label{tab:gwo_pso_csa_rmse}
+  \begin{tabular}{lcccc}
+    \hline
+    Algorithm & Best & Mean & Worst & Std \\
+    \hline
+    GWO & 5.3384 & 5.4125 & 5.6086 & 0.1004 \\
+    PSO & 5.4372 & 5.5130 & 5.7258 & 0.1093 \\
+    CSA & 5.6269 & 11.8389 & 20.3890 & 5.7539 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+While GWO and PSO converge rapidly within the first 5--10 iterations toward an RMSE near $5.4\text{--}5.5\text{ kg}$ due to their direct attraction to elite solutions ($\alpha, \beta, \delta$ and $\mathbf{gbest}$), CSA exhibits a more gradual descent and higher inter-run dispersion ($\text{Std} = 5.7539\text{ kg}$). This behavior arises because each crow follows a randomly selected flock member rather than the global best, and boundary-violating moves with $fl = 2.0$ are discarded under the standard feasibility rule. Nevertheless, in its best run CSA reached an RMSE of $5.6269\text{ kg}$, demonstrating its capability to locate competitive solutions while preserving higher population diversity.
 
 \begin{figure}%[tbhp]
 \centering
