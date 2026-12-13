@@ -1,54 +1,52 @@
 \section*{Results}
 
+\section*{Results}
 
-\subsection*{Evaluación del modelo}
+\subsection*{Model Evaluation}
 
-Una vez finalizada la optimización, las predicciones se transformaron a la
-escala original de peso y se evaluaron en el conjunto de prueba, que no intervino
-en la optimización. Se calcularon la raíz del error cuadrático medio (RMSE),
-el error absoluto medio (MAE) y el coeficiente de determinación ($R^2$).
-Como referencia comparativa se ajustó una regresión lineal ordinaria con el
-mismo conjunto de entrenamiento y las mismas variables.
+Once the optimization was completed, the predictions were transformed back to the
+original weight scale and evaluated on the test set, which was not involved in
+the optimization. The root mean squared error (RMSE), mean absolute error (MAE),
+and coefficient of determination ($R^2$) were computed. As a baseline, an
+ordinary linear regression was fitted using the same training set and variables.
 
 \begin{table}[htbp]
     \centering
-    \caption{Desempeño en el conjunto de prueba para la estimación del peso.}
+    \caption{Test set performance for body weight estimation.}
     \label{tab:pso_kinect_metricas}
     \begin{tabular}{lrrr}
     \hline
-    Método & RMSE & MAE & $R^2$ \\\\
+    Method & RMSE (kg) & MAE (kg) & $R^2$ \\
     \hline
     PSO & 3.293 & 2.513 & 0.824 \\
-    Regresión lineal & 3.294 & 2.512 & 0.824 \\
+    Linear regression & 3.294 & 2.512 & 0.824 \\
     \hline
     \end{tabular}
 \end{table}
 
-
-La Figura \ref{fig:pso-convergencia-kinect} muestra la evolución de la mejor
-función objetivo encontrada por el enjambre. La Figura
-\ref{fig:pso-observado-estimado-kinect} compara los pesos observados y estimados
-por PSO en el conjunto de prueba.
+Figure~\ref{fig:pso-convergencia-kinect} shows the evolution of the best objective
+function value found by the swarm, and
+Figure~\ref{fig:pso-observado-estimado-kinect} compares the observed weights with
+those estimated by PSO on the test set.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.78\linewidth]{figures/PSO/convergencia_pso.pdf}
-  \caption{Convergencia de la función objetivo del PSO durante el entrenamiento.}
+  \caption{Convergence of the PSO objective function during training.}
   \label{fig:pso-convergencia-kinect}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.68\linewidth]{figures/PSO/observado_vs_estimado.pdf}
-  \caption{Comparación entre el peso observado y el estimado por PSO en el conjunto de prueba.}
+  \caption{Observed versus PSO-estimated body weight on the test set.}
   \label{fig:pso-observado-estimado-kinect}
 \end{figure}
 
-Los resultados corresponden a una única partición aleatoria de entrenamiento y
-prueba. Por tanto, describen el desempeño en esa partición y no constituyen por
-sí solos una estimación de generalización robusta. Para una evaluación posterior
-se recomienda complementar este experimento con validación cruzada repetida o
-con una validación externa independiente.
+These results correspond to a single random training--test partition. Therefore,
+they describe performance on that partition and do not by themselves constitute a
+robust estimate of generalization. Future evaluations should complement this
+experiment with repeated cross-validation or independent external validation.
 
 
 

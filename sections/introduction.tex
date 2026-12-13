@@ -1,2 +1,43 @@
 \section*{Introduction}
-.
+
+Body weight (BW) is one of the most informative variables in sheep production.
+It is used to assess growth, adjust feeding strategies and support decisions on
+health management and genetic selection \cite{camacho2022towards}. The most direct
+way to obtain it is to weigh each animal on a scale; however, this requires
+equipment and animal handling that may not always be practical under farm
+conditions. An alternative is to estimate BW indirectly from body measurements.
+Recent advances in computer vision, including low-cost depth sensors such as the
+Microsoft Kinect, make it possible to acquire these measurements from images and
+reduce the need for manual measurement \cite{camacho2022towards}.
+
+Turning biometric measurements into an accurate weight estimate requires fitting
+the parameters of a predictive model. This task can be formulated as an
+optimization problem in which the goal is to minimize the difference between the
+observed and estimated weights. Metaheuristic algorithms are well suited to this
+formulation because they explore the search space without requiring gradient
+information, and many of them take inspiration from biological and natural
+processes \cite{agrawal2021metaheuristic, cuevas2021matlab}. In sheep,
+Camacho-Perez et al.\ fitted a polynomial model with an adjustable degree using a
+Genetic Algorithm and Cuckoo Search on data from 56 Pelibuey ewes, reporting
+root mean squared errors (RMSE) of 7.68\% and 7.55\%, respectively
+\cite{camacho2022towards}. These results support the feasibility of
+metaheuristic-based estimation and motivate the comparison of other
+bio-inspired strategies.
+
+Swarm intelligence is a family of metaheuristics based on the collective behavior
+of social organisms. Particle Swarm Optimization (PSO) guides a population of
+candidate solutions using the best position found by each particle and by the
+whole swarm \cite{kennedy1995particle}. The Grey Wolf Optimizer (GWO) mimics the
+leadership hierarchy and hunting strategy of grey wolves
+\cite{mirjalili2014grey}, whereas the Crow Search Algorithm (CSA) is inspired by
+the way crows hide food and follow one another to steal it
+\cite{askarzadeh2016novel}. Because these algorithms balance exploration and
+exploitation through different mechanisms, their convergence speed, accuracy and
+stability may differ when they are applied to the same estimation problem.
+
+In this work, we present a comparative study of bio-inspired metaheuristics for
+estimating the body weight of sheep from biometric parameters. A linear model
+based on Kinect measurements is fitted with PSO and contrasted with ordinary
+linear regression. In addition, GWO, PSO and CSA are compared under the same
+population size and number of iterations, using RMSE as the objective function
+and analyzing their convergence behavior and variability across independent runs..
