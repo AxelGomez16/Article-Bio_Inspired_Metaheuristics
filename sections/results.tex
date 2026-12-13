@@ -74,3 +74,16 @@ To compare the convergence behavior under identical experimental conditions, GWO
 \end{table}
 
 While GWO and PSO converge rapidly within the first 5--10 iterations toward an RMSE near $5.4\text{--}5.5\text{ kg}$ due to their direct attraction to elite solutions ($\alpha, \beta, \delta$ and $\mathbf{gbest}$), CSA exhibits a more gradual descent and higher inter-run dispersion ($\text{Std} = 5.7539\text{ kg}$). This behavior arises because each crow follows a randomly selected flock member rather than the global best, and boundary-violating moves with $fl = 2.0$ are discarded under the standard feasibility rule. Nevertheless, in its best run CSA reached an RMSE of $5.6269\text{ kg}$, demonstrating its capability to locate competitive solutions while preserving higher population diversity.
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/convergence_median_iqr.pdf}
+  \caption{Median best-so-far RMSE and interquartile range over 30 independent runs. The right panel shows GWO and PSO during the first 20 iterations.}
+  \label{fig:gwo_pso_csa_convergence}
+\end{figure}
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/rmse_boxplot.pdf}
+  \caption{Distribution of the final RMSE over 30 independent runs.}
+  \label{fig:rmse_boxplot}
+\end{figure}
