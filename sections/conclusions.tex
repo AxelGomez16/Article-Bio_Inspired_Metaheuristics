@@ -1,7 +1,31 @@
 \section*{Conclusions}
 
-. \ref{fig:computerNo}
-.
+This work compared four bio-inspired metaheuristics, ABC, PSO, GWO, and CSA, to
+estimate the coefficients of a linear model for sheep body weight from seven
+Kinect measurements. Under a comparable budget of approximately 2,020 objective
+function evaluations and 30 independent runs, ABC, PSO, and GWO reached similar
+training errors, with median RMSE values between 5.365 and 5.447~kg. ABC was the
+most consistent algorithm ($5.385 \pm 0.029$~kg), although its difference from
+GWO was not significant. CSA, with the configuration used here, obtained higher
+and much more dispersed errors.
+
+The analysis of exploration and exploitation showed that the algorithms follow
+different search patterns. PSO and GWO concentrated their populations early,
+which produced fast convergence; ABC made a more gradual transition while
+keeping part of its diversity; and CSA maintained a high level of exploration
+without reaching competitive solutions consistently. Therefore, the choice of
+algorithm should consider not only the best error but also the variability
+between runs and the convergence speed.
+
+Different combinations of coefficients produced similar errors, so the
+individual coefficients should not be interpreted as the importance of each body
+measurement. In addition, the comparison reflects fitting error on 56 records
+and does not by itself demonstrate generalization.
 
 \subsection*{Future Work}
-.
+
+Future work will evaluate the four algorithms with the same training and test
+protocol, using repeated cross-validation and external data, and compare them
+against ordinary linear regression. It is also recommended to tune the
+parameters of each algorithm, particularly those of CSA and the scout limit of
+ABC, and to study feature selection or nonlinear models.

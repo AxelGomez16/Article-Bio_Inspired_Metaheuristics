@@ -1,3 +1,39 @@
 \section*{Discussion}
 
-.
+With a comparable evaluation budget, ABC, PSO, and GWO reached similar training
+errors, whereas CSA performed clearly worse. ABC was the most consistent
+algorithm ($5.385 \pm 0.029$~kg), followed by GWO ($5.396 \pm 0.061$~kg) and PSO
+($5.548 \pm 0.413$~kg); CSA obtained $11.225 \pm 7.103$~kg. After Holm
+correction, GWO did not differ significantly from PSO ($p = 0.14$) or ABC
+($p = 0.45$), ABC differed from PSO ($p = 0.019$), and CSA differed from all the
+others ($p < 10^{-8}$). Therefore, no single algorithm can be considered
+superior among ABC, PSO, and GWO.
+
+The exploration and exploitation curves (Figure~\ref{fig:exploration}) help to
+explain these differences. These percentages are obtained from the population
+diversity relative to the maximum of each run, so they describe the search
+pattern of each algorithm rather than its absolute diversity. PSO and GWO moved
+to exploitation within the first iterations, with exploration of about 4\% and
+nearly 0\% at the end, respectively. This agrees with their fast convergence,
+since the population is guided by the best solutions found
+\cite{kennedy1995particle,mirjalili2014grey}, but it also limits the ability to
+leave a poor region, which may explain the occasional poor runs of PSO. ABC made
+a more gradual transition and stabilized near 30\% exploration; its scout phase
+and the comparison with other food sources help to maintain diversity, which is
+consistent with its slower initial convergence and low variability. CSA
+\cite{askarzadeh2016novel} kept exploration between about 50\% and 60\% during
+most of the second half of the search. Its population did not concentrate on the
+promising regions, which is consistent with its higher and more dispersed final
+errors.
+
+The estimated coefficients varied between runs even when the errors were similar.
+This suggests that different coefficient combinations yield nearly equivalent
+predictions, consistent with the correlation among some body measurements (up to
+$r = 0.87$), so individual coefficients should not be interpreted as biological
+importance.
+
+This study has limitations. The comparative errors were computed on the same 56
+records used for optimization, so they describe fitting ability rather than
+generalization. They are not directly comparable with the test-set results of the
+PSO model, which uses a different formulation and data partition. In addition,
+the algorithm parameters were not tuned and a single dataset was used.
