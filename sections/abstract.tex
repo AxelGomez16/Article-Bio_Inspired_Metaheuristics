@@ -1,3 +1,15 @@
 \begin{abstract}
-This work presents a comparative study of bio-inspired metaheuristics focused on estimating body weight in sheep using biometric parameters obtained with a Kinect. The following algorithms were compared: Grey Wolf Optimizer (GWO), Particle Swarm Optimization (PSO), Crow Search Algorithm (CSA), and Artificial Bee Colony (ABC). A dataset of 56 records was used. For the convergence comparison, the algorithms optimized seven linear coefficients of the Kinect biometric measurements, with values in the interval $[0, 1]$, by minimizing the root mean square error (RMSE); the algorithms were evaluated over five independent runs with 20 agents and 100 iterations. GWO and PSO converged rapidly, within the first 5 to 10 iterations, toward an RMSE close to 5.4--5.5 kg (mean of 5.4125 and 5.5130 kg, respectively), whereas CSA showed a more gradual descent and a greater dispersion between runs (mean of 11.8389 kg and best run of 5.6269 kg). In a separate experiment with a training (80\%) and test (20\%) split, the linear model whose parameters were optimized with PSO achieved on the test set an RMSE of 3.293 kg, an MAE of 2.513 kg, and an $R^2$ of 0.824, nearly identical to those of ordinary linear regression (3.294 kg, 2.512 kg, and 0.824, respectively).
+This work presents a comparative study of bio-inspired metaheuristics for
+estimating body weight in sheep from biometric measurements obtained with a
+Kinect sensor. Artificial Bee Colony (ABC), Particle Swarm Optimization (PSO),
+Grey Wolf Optimizer (GWO), and Crow Search Algorithm (CSA) optimized the seven
+coefficients of a linear model, with values in $[0, 1]$, by minimizing the root
+mean square error (RMSE) on 56 records. The algorithms were evaluated over 30
+independent runs with approximately 2,020 objective function evaluations each.
+ABC, GWO, and PSO reached similar training errors (median RMSE between 5.365 and
+5.447~kg), and ABC was the most consistent ($5.385 \pm 0.029$~kg). CSA produced
+higher and more dispersed errors (median of 8.061~kg). In a separate experiment
+with training (80\%) and test (20\%) sets, a linear model optimized with PSO
+achieved a test RMSE of 3.293~kg, an MAE of 2.513~kg, and an $R^2$ of 0.824,
+nearly identical to ordinary linear regression.
 \end{abstract}
