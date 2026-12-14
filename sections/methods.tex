@@ -1,21 +1,15 @@
-\section*{Body Weight Estimation Using PSO and Kinect Measurements}
-\label{sec:pso-kinect}
+```latex
+\section*{Body Weight Estimation Using Metaheuristic Algorithms and Kinect Measurements}
+\label{sec:metaheuristic-kinect}
 
 \subsection*{Data and Variables}
 
-The file \texttt{Datos\_reales\_kinect.csv}, containing 56 records, was used. The
-target variable was body weight (\texttt{Peso}). Only the ten measurements
-obtained with the Kinect sensor were selected as predictors: withers height, rump
-height, body length, diagonal body length, total body length, thoracic arc length,
-rib depth, rump depth, abdominal arc length, and area. Identifiers and the manual
-measurements labeled as real were not used as predictors.
+The file \texttt{Datos\_reales\_kinect.csv}, containing 56 records, was used. The target variable was body weight (\texttt{Peso}). Only the ten measurements obtained with the Kinect sensor were selected as predictors: withers height, rump height, body length, diagonal body length, total body length, thoracic arc length, rib depth, rump depth, abdominal arc length, and area. Identifiers and the manual measurements labeled as real were not used as predictors.
 
-Records with missing values in the selected variables are removed during program
-execution. All 56 records in the analyzed file were complete for the variables
-used. The data were split into training (80\%) and test (20\%) sets using a
-reproducible partition with random seed 42. Both the predictors and the target
-variable were standardized; the standardization parameters were estimated from
-the training set only and then applied to the test set.
+Records with missing values in the selected variables were removed during program execution. All 56 records in the analyzed file were complete for the variables used. The dataset was divided into training (80\%) and test (20\%) sets using a reproducible partition with random seed 42. Both predictors and the target variable were standardized; the standardization parameters were estimated exclusively from the training set and subsequently applied to the test set.
+
+The resulting dataset was used to evaluate and compare four metaheuristic optimization algorithms: Artificial Bee Colony (ABC), Grey Wolf Optimizer (GWO), Crow Search Algorithm (CSA), and Particle Swarm Optimization (PSO). These algorithms were considered as alternative optimization strategies for the body weight estimation task using Kinect-derived measurements.
+```
 
 \section*{Metaheuristic Algorithms}
 
