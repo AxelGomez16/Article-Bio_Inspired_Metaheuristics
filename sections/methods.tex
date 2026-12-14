@@ -89,17 +89,71 @@ In this study, CSA was configured with $N = 20$ crows, $T = 100$ iterations, $AP
 
 
 
-\subsection*{Grey Wolf Optimizer (GWO)} 
-  Figure \ref{fig:FlowChart_GWO} shows a flowchart of GWO.
+\subsection*{Grey Wolf Optimizer (GWO)}
+
+  The Grey Wolf Optimizer was proposed by Mirjalili et al.
+  \cite{mirjalili2014gwo}, it was inspired by the method of hunting employed 
+  by the grey wolves, which the wolves designate a leader and his subordinates
+  to coordinate to hunt prey effectively. The prey represents the optimal
+  solution in the optimization problem.
+
+  The leader and his subordinates are being represented by 
+  $\alpha$, $\beta$, $\delta$ and ($\omega$), the figure \ref{fig:gwo-hierarchy}
+  represent the social hierarchy levels.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{GWO/GWO_Hierarchy.pdf}
+    \caption{Social hierarchy of the Grey Wolf Optimizer (GWO).}
+    \label{fig:gwo-hierarchy}
+  \end{figure}
+
+
+  The rol of each member is:
+    \begin{itemize}
+      \item $\alpha$: This wolf is the boss of the pack and decides the hunting strategy
+      \item $\beta$: It is the second highest rank and assists the $\alpha$ wolf in decision making
+      \item $\delta$: It is the third highest rank and helps coordinate the pack
+      \item $\omega$: The remaining wolves that follow the guidance of the higher-ranking wolves during the hunt
+    \end{itemize}
+
+  The main steps of this algorithm are:
+  \begin{itemize}
+    \item Searching for prey by updating the positions of the wolves based on the leaders' guidance
+    \item Pursuing or following the prey based on the guidance of the leaders
+    \item Encircling the prey 
+    \item Attacking the prey by updating the wolves' positions towards the prey
+  \end{itemize}
+
+  The pseudocode for GWO is presented in Algorithm~\ref{alg:gwo}.
+
+  \begin{algorithm}[H]
+    \caption{Grey Wolf Optimizer (GWO)}
+    \label{alg:gwo}
+    \begin{algorithmic}[1]
+      \Require Objective function, search bounds, population size $N$,
+        maximum number of iterations $T$
+      \Ensure Best solution found
+      \State Randomly place $N$ wolves within the search bounds
+      \State Evaluate the fitness of each wolf
+      \For{each iteration up to $T$}
+        \State Gradually decrease the control parameter
+        \State Select the three best wolves: $\alpha$, $\beta$, and $\delta$
+        \For{each wolf}
+          \State Update its position using guidance from $\alpha$, $\beta$,
+            and $\delta$
+          \State Keep the wolf within the search bounds
+        \EndFor
+        \State Evaluate the fitness of the wolves
+        \State Update the best solution found
+      \EndFor
+      \State \Return the best solution
+    \end{algorithmic}
+  \end{algorithm}
 
 
 
-  % \begin{figure}[tbhp]
-  %   \centering
-  %   \includegraphics[width=.8\linewidth]{figures/GWO/flowchart_GWO.pdf}
-  %   \caption{Flowchart of Grey Wolf Optimizer \cite{cuevas2021matlab}}
-  %   \label{fig:FlowChart_GWO}
-  % \end{figure}
+
 
 
 
