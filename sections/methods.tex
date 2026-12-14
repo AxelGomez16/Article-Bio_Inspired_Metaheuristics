@@ -1,28 +1,21 @@
-
-
-\section*{Estimación del peso corporal mediante PSO y mediciones Kinect}
+\section*{Body Weight Estimation Using PSO and Kinect Measurements}
 \label{sec:pso-kinect}
 
-\subsection*{Datos y variables}
+\subsection*{Data and Variables}
 
-Se utilizó el archivo \texttt{Datos\_reales\_kinect.csv}, integrado por 56 registros.
-La variable objetivo fue \texttt{Peso}. Como variables predictoras se seleccionaron
-exclusivamente las diez mediciones obtenidas mediante Kinect:
-altura a la cruz, altura a la anca, largo del cuerpo, largo del cuerpo diagonal,
-largo del cuerpo total, longitud del arco torácico, profundidad de costilla,
-profundidad de anca, longitud del arco abdominal y área. Los identificadores y
-las mediciones manuales etiquetadas como reales no se utilizaron como predictores.
+The file \texttt{Datos\_reales\_kinect.csv}, containing 56 records, was used. The
+target variable was body weight (\texttt{Peso}). Only the ten measurements
+obtained with the Kinect sensor were selected as predictors: withers height, rump
+height, body length, diagonal body length, total body length, thoracic arc length,
+rib depth, rump depth, abdominal arc length, and area. Identifiers and the manual
+measurements labeled as real were not used as predictors.
 
-Los registros incompletos en las variables seleccionadas se eliminan durante la
-ejecución del programa. En el archivo analizado se encontraron 56 registros
-completos para las variables utilizadas. Se dividieron los datos en entrenamiento
-(80\%) y prueba (20\%), mediante una partición reproducible con semilla 42.
-Las variables predictoras y la variable objetivo se estandarizaron; los parámetros
-de estandarización se estimaron únicamente con el conjunto de entrenamiento y
-después se aplicaron al conjunto de prueba.
-
-
-
+Records with missing values in the selected variables are removed during program
+execution. All 56 records in the analyzed file were complete for the variables
+used. The data were split into training (80\%) and test (20\%) sets using a
+reproducible partition with random seed 42. Both the predictors and the target
+variable were standardized; the standardization parameters were estimated from
+the training set only and then applied to the test set.
 
 \section*{Metaheuristic Algorithms}
 
@@ -190,14 +183,14 @@ In this study, CSA was configured with $N = 20$ crows, $T = 100$ iterations, $AP
 
 
 
-\subsection*{Modelo de optimización por enjambre de partículas}
+\subsection*{Particle Swarm Optimization Model}
 
-El algoritmo Particle Swarm Optimization (PSO) se empleó para encontrar el
-intercepto y los coeficientes de un modelo lineal que estime el peso a partir
-de las mediciones Kinect estandarizadas. Cada partícula representa una solución
-candidata formada por un intercepto y diez coeficientes. La función objetivo
-minimiza el error cuadrático medio en entrenamiento e incorpora una penalización
-$L_2$ pequeña sobre los coeficientes:
+The Particle Swarm Optimization (PSO) algorithm was used to find the intercept and
+coefficients of a linear model that estimates body weight from the standardized
+Kinect measurements. Each particle represents a candidate solution consisting of
+one intercept and ten coefficients. The objective function minimizes the mean
+squared error on the training set and includes a small $L_2$ penalty on the
+coefficients:
 
 \[
 J(\boldsymbol{\theta}) =
@@ -206,12 +199,12 @@ J(\boldsymbol{\theta}) =
 +\lambda\sum_{j=1}^{p}\beta_j^2,
 \]
 
-donde $N$ es el número de observaciones de entrenamiento, $p=10$ es el número
-de mediciones Kinect, $\hat{y}_i$ es el peso estimado estandarizado, $y_i$ es el
-peso observado estandarizado, $\beta_j$ son los coeficientes y
+where $N$ is the number of training observations, $p=10$ is the number of Kinect
+measurements, $\hat{y}_i$ is the standardized estimated weight, $y_i$ is the
+standardized observed weight, $\beta_j$ are the coefficients, and
 $\lambda=10^{-4}$.
 
-La actualización de velocidad y posición de cada partícula se expresa como:
+The velocity and position of each particle are updated as follows:
 
 \[
 \mathbf{v}_i^{t+1} =
@@ -223,25 +216,48 @@ c_2r_2(\mathbf{g}-\mathbf{x}_i^t),
 \mathbf{x}_i^{t+1}=\mathbf{x}_i^t+\mathbf{v}_i^{t+1},
 \]
 
-donde $\mathbf{x}_i$ y $\mathbf{v}_i$ representan la posición y velocidad de la
-partícula $i$, $\mathbf{p}_i$ es su mejor posición individual y $\mathbf{g}$ es
-la mejor posición global del enjambre. Los valores aleatorios $r_1$ y $r_2$
-se generan en el intervalo $[0,1]$.
+where $\mathbf{x}_i$ and $\mathbf{v}_i$ are the position and velocity of particle
+$i$, $\mathbf{p}_i$ is its personal best position, and $\mathbf{g}$ is the global
+best position of the swarm. The random values $r_1$ and $r_2$ are drawn from the
+interval $[0,1]$.
 
-Se configuraron 40 partículas y 400 iteraciones, con factor de inercia
-$\omega=0.7298$ y constantes de aceleración $c_1=c_2=1.49618$. Las posiciones
-se limitaron al intervalo $[-5,5]$. La semilla aleatoria fue 42 para permitir
-la reproducción del experimento. El procedimiento sigue las etapas generales
-del diagrama de flujo PSO: inicialización, evaluación, actualización de mejores
-soluciones individuales y global, actualización de velocidad y posición, y
-repetición hasta alcanzar el criterio de terminación.
+The algorithm was configured with 40 particles and 400 iterations, an inertia
+weight $\omega=0.7298$, and acceleration constants $c_1=c_2=1.49618$. Positions
+were bounded to the interval $[-5,5]$. The random seed was set to 42 to make the
+experiment reproducible. The complete procedure is summarized in
+Algorithm~\ref{alg:pso}.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.72\linewidth]{figures/PSO/FlowChart_PSO.pdf}
-  \caption{Diagrama de flujo general del algoritmo PSO.}
-  \label{fig:flowchart-pso-kinect}
-\end{figure}
+\begin{algorithm}[tbhp]
+\caption{Particle Swarm Optimization for body weight estimation}
+\label{alg:pso}
+\begin{algorithmic}[1]
+\Require Training data, swarm size $S=40$, maximum iterations $T=400$,
+  $\omega$, $c_1$, $c_2$, bounds $[-5,5]$
+\Ensure Best parameter vector $\mathbf{g}$
+\State Initialize positions $\mathbf{x}_i$ and velocities $\mathbf{v}_i$, $i=1,\dots,S$
+\For{$i = 1$ to $S$}
+  \State Evaluate $J(\mathbf{x}_i)$
+  \State $\mathbf{p}_i \gets \mathbf{x}_i$
+\EndFor
+\State $\mathbf{g} \gets \arg\min_{\mathbf{p}_i} J(\mathbf{p}_i)$
+\For{$t = 1$ to $T$}
+  \For{$i = 1$ to $S$}
+    \State Draw $r_1, r_2$ from $[0,1]$
+    \State $\mathbf{v}_i \gets \omega\mathbf{v}_i + c_1r_1(\mathbf{p}_i-\mathbf{x}_i) + c_2r_2(\mathbf{g}-\mathbf{x}_i)$
+    \State $\mathbf{x}_i \gets \mathbf{x}_i + \mathbf{v}_i$
+    \State Restrict $\mathbf{x}_i$ to $[-5,5]$
+    \State Evaluate $J(\mathbf{x}_i)$
+    \If{$J(\mathbf{x}_i) < J(\mathbf{p}_i)$}
+      \State $\mathbf{p}_i \gets \mathbf{x}_i$
+    \EndIf
+    \If{$J(\mathbf{p}_i) < J(\mathbf{g})$}
+      \State $\mathbf{g} \gets \mathbf{p}_i$
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return $\mathbf{g}$
+\end{algorithmic}
+\end{algorithm}
 
 
 

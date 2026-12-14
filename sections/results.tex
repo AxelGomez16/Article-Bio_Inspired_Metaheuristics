@@ -1,87 +1,119 @@
 \section*{Results}
 
 
-\subsection*{Evaluación del modelo}
+\subsection*{Model Evaluation}
 
-Una vez finalizada la optimización, las predicciones se transformaron a la
-escala original de peso y se evaluaron en el conjunto de prueba, que no intervino
-en la optimización. Se calcularon la raíz del error cuadrático medio (RMSE),
-el error absoluto medio (MAE) y el coeficiente de determinación ($R^2$).
-Como referencia comparativa se ajustó una regresión lineal ordinaria con el
-mismo conjunto de entrenamiento y las mismas variables.
+Once the optimization was completed, the predictions were transformed back to the
+original weight scale and evaluated on the test set, which was not involved in
+the optimization. The root mean squared error (RMSE), mean absolute error (MAE),
+and coefficient of determination ($R^2$) were computed. As a baseline, an
+ordinary linear regression was fitted using the same training set and variables.
 
 \begin{table}[htbp]
     \centering
-    \caption{Desempeño en el conjunto de prueba para la estimación del peso.}
+    \caption{Test set performance for body weight estimation.}
     \label{tab:pso_kinect_metricas}
     \begin{tabular}{lrrr}
     \hline
-    Método & RMSE & MAE & $R^2$ \\\\
+    Method & RMSE (kg) & MAE (kg) & $R^2$ \\
     \hline
     PSO & 3.293 & 2.513 & 0.824 \\
-    Regresión lineal & 3.294 & 2.512 & 0.824 \\
+    Linear regression & 3.294 & 2.512 & 0.824 \\
     \hline
     \end{tabular}
 \end{table}
 
+These results correspond to a single random training--test partition. Therefore,
+they describe performance on that partition and do not by themselves constitute a
+robust estimate of generalization. Future evaluations should complement this
+experiment with repeated cross-validation or independent external validation.
 
-La Figura \ref{fig:pso-convergencia-kinect} muestra la evolución de la mejor
-función objetivo encontrada por el enjambre. La Figura
-\ref{fig:pso-observado-estimado-kinect} compara los pesos observados y estimados
-por PSO en el conjunto de prueba.
+\subsection*{Comparative Convergence of ABC, PSO, GWO, and CSA}
+
+ABC, PSO, GWO, and CSA were evaluated over $30$ independent runs to estimate the
+seven linear Kinect coefficients by minimizing RMSE, with approximately
+$2{,}020$ objective function evaluations per run.
+Figure~\ref{fig:conv_three} compares the convergence of ABC, PSO, and GWO, and
+Figure~\ref{fig:conv_all} includes CSA. The final errors are summarized in
+Table~\ref{tab:comparison_rmse} and Figures~\ref{fig:box_three}
+and~\ref{fig:box_csa}, while Figure~\ref{fig:exploration} shows the balance
+between exploration and exploitation.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\linewidth]{figures/PSO/convergencia_pso.pdf}
-  \caption{Convergencia de la función objetivo del PSO durante el entrenamiento.}
-  \label{fig:pso-convergencia-kinect}
+  \includegraphics[width=\linewidth]{Results/convergence_abc_pso_gwo.pdf}
+  \caption{Median best-so-far RMSE and interquartile range of ABC, PSO, and GWO during the first 1,000 evaluations.}
+  \label{fig:conv_three}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.68\linewidth]{figures/PSO/observado_vs_estimado.pdf}
-  \caption{Comparación entre el peso observado y el estimado por PSO en el conjunto de prueba.}
-  \label{fig:pso-observado-estimado-kinect}
+  \includegraphics[width=\linewidth]{Results/convergence_all.pdf}
+  \caption{Median best-so-far RMSE and interquartile range of the four algorithms (logarithmic scale).}
+  \label{fig:conv_all}
 \end{figure}
 
-Los resultados corresponden a una única partición aleatoria de entrenamiento y
-prueba. Por tanto, describen el desempeño en esa partición y no constituyen por
-sí solos una estimación de generalización robusta. Para una evaluación posterior
-se recomienda complementar este experimento con validación cruzada repetida o
-con una validación externa independiente.
-
-\subsection*{Comparative Convergence of GWO, PSO, and CSA}
-
-To compare the convergence behavior under identical experimental conditions, GWO, PSO, and CSA were evaluated over $5$ independent runs using $N = 20$ search agents and $T = 100$ iterations to optimize the seven linear Kinect biometric coefficients ($a_1, \dots, a_7 \in [0, 1]$) by minimizing RMSE. Figure~\ref{fig:gwo_pso_csa_convergence} depicts the mean best-so-far RMSE convergence curves and standard deviation bands ($\pm 1\,\text{SD}$), while Table~\ref{tab:gwo_pso_csa_rmse} summarizes the final error statistics.
-
-\begin{figure}[tbhp]
+\begin{table}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{Results/gwo_pso_csa_convergence.pdf}
-  \caption{Mean best-so-far RMSE convergence curves and standard deviation bands ($\pm 1\,\text{SD}$) for GWO, PSO, and CSA on the sheep body weight estimation dataset over 5 independent runs ($N = 20$, $T = 100$).}
-  \label{fig:gwo_pso_csa_convergence}
-\end{figure}
-
-\begin{table}[tbhp]
-  \centering
-  \caption{Final RMSE comparison (in kg) between GWO, PSO, and CSA for sheep body weight estimation over 5 independent runs ($N = 20$, $T = 100$).}
-  \label{tab:gwo_pso_csa_rmse}
-  \begin{tabular}{lcccc}
+  \caption{Final training RMSE (kg) over 30 independent runs.}
+  \label{tab:comparison_rmse}
+  \begin{tabular}{lccccc}
     \hline
-    Algorithm & Best & Mean & Worst & Std \\
+    Algorithm & Best & Median & Mean & Worst & Std \\
     \hline
-    GWO & 5.3384 & 5.4125 & 5.6086 & 0.1004 \\
-    PSO & 5.4372 & 5.5130 & 5.7258 & 0.1093 \\
-    CSA & 5.6269 & 11.8389 & 20.3890 & 5.7539 \\
+    ABC & 5.339 & 5.379 & 5.385 & 5.454 & 0.029 \\
+    PSO & 5.326 & 5.447 & 5.548 & 7.588 & 0.413 \\
+    GWO & 5.346 & 5.365 & 5.396 & 5.563 & 0.061 \\
+    CSA & 5.627 & 8.061 & 11.225 & 29.632 & 7.103 \\
     \hline
   \end{tabular}
 \end{table}
 
-While GWO and PSO converge rapidly within the first 5--10 iterations toward an RMSE near $5.4\text{--}5.5\text{ kg}$ due to their direct attraction to elite solutions ($\alpha, \beta, \delta$ and $\mathbf{gbest}$), CSA exhibits a more gradual descent and higher inter-run dispersion ($\text{Std} = 5.7539\text{ kg}$). This behavior arises because each crow follows a randomly selected flock member rather than the global best, and boundary-violating moves with $fl = 2.0$ are discarded under the standard feasibility rule. Nevertheless, in its best run CSA reached an RMSE of $5.6269\text{ kg}$, demonstrating its capability to locate competitive solutions while preserving higher population diversity.
-
-\begin{figure}%[tbhp]
-\centering
-\includegraphics[width=.8\linewidth]{GWO/gwo_convergence.pdf}
-\caption{Placeholder image with a long example caption to show justification setting.}
-\label{fig:computerNo}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/boxplot_abc_pso_gwo.pdf}
+  \caption{Distribution of the final RMSE of ABC, PSO, and GWO over 30 runs.}
+  \label{fig:box_three}
 \end{figure}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{Results/boxplot_csa.pdf}
+  \caption{Distribution of the final RMSE of CSA over 30 runs.}
+  \label{fig:box_csa}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Results/exploration_exploitation.pdf}
+  \caption{Median exploration and exploitation percentages of ABC, PSO, GWO, and CSA.}
+  \label{fig:exploration}
+\end{figure}
+
+\paragraph{Final error.}
+Figure~\ref{fig:box_three} shows the final RMSE of ABC, PSO, and GWO. The three
+medians are close (5.379, 5.447, and 5.365~kg, respectively), but their
+dispersion differs. ABC has the most compact box (interquartile range from 5.364
+to 5.400~kg) and no run above 5.46~kg. GWO has the lowest median and a slightly
+wider spread (5.353 to 5.412~kg). PSO has the widest interquartile range (5.374
+to 5.508~kg) and several high values, including one run of 7.588~kg, which
+indicates that it occasionally stagnated in a poor region.
+
+Figure~\ref{fig:box_csa} shows CSA separately because its error scale is much
+larger. Its median is 8.061~kg and the interquartile range goes from 5.933 to
+14.099~kg, with a worst run of 29.632~kg. Although its best run (5.627~kg) is
+close to the other algorithms, the result depends strongly on the run, so CSA
+was not reliable with this configuration and evaluation budget.
+
+\paragraph{Exploration and exploitation.}
+Figure~\ref{fig:exploration} presents, for each algorithm, the percentage of
+exploration (solid line) and exploitation (dashed line) across iterations, both
+derived from population diversity. In ABC, exploitation exceeds exploration from
+about iteration 11, and exploration then stabilizes near 30\%. PSO and GWO change
+much earlier, at about iterations 2 and 4; exploration ends near 4\% for PSO and
+almost 0\% for GWO, meaning that their populations concentrate around the best
+solutions. CSA behaves differently: exploration remains mostly above
+exploitation, between about 50\% and 60\% in the second half of the search, so
+its population does not fully converge. Note that ABC runs for 50 iterations and
+the other algorithms for 100, because ABC uses about twice as many evaluations
+per iteration.
