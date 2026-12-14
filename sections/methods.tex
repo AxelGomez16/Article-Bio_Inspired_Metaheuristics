@@ -50,15 +50,41 @@ después se aplicaron al conjunto de prueba.
 
 
 
-\subsection*{ Artificial Bee Colony (ABC)}
-  Figure \ref{fig:FlowChart_ABC} shows a flowchart of ABC.
+\subsection*{Artificial Bee Colony (ABC)}
+This algorithm was introduced by Karaboga \cite{karaboga2007powerful}. ABC is a swarm intelligence-based metaheuristic inspired by the foraging behavior of honey bees. First, the colony is divided into three groups: the \emph{employed bees}, which are dedicated to exploiting the food sources assigned to them; then the \emph{onlooker bees}, which wait in the hive and are in charge of choosing a food source according to its quality; and finally the \emph{scout bees}, which abandon exhausted sources and search for new food sources, a process carried out randomly. Each food source is a candidate solution of the $D$-dimensional problem, and its nectar amount corresponds to the quality of the objective function (RMSE).
 
-  % \begin{figure}[tbhp]
-  %   \centering
-  %   \includegraphics[width=.8\linewidth]{figures/ABC/flowchart_ABC.pdf}
-  %   \caption{Flowchart of Artificial Bee Colony \cite{cuevas2021matlab}}
-  %   \label{fig:FlowChart_ABC}
-  % \end{figure}
+The algorithm maintains $N$ food sources $\mathbf{x}_i = (x_{i,1}, \dots, x_{i,D})$, one for each employed bee, together with a trial counter $\mathrm{trial}_i$ that keeps track of the number of consecutive times the source $\mathbf{x}_i$ failed to improve. Each cycle consists of three phases.
+
+\textbf{Employed bee phase.} Each employed bee generates a candidate $\mathbf{v}_i$ in the neighborhood of its source, using a randomly chosen partner source $\mathbf{x}_k$, with $k \neq i$:
+\begin{equation}
+  v_{i,j} = x_{i,j} + \phi_{i,j}\left(x_{i,j} - x_{k,j}\right), \qquad j = 1, \dots, D,
+  \label{eq:abc_neighbor}
+\end{equation}
+where $\phi_{i,j} \sim \mathcal{U}(-1, 1)$ is a uniformly distributed random number, and every coordinate is clipped to the search bounds $[\mathbf{l}, \mathbf{u}]$. A greedy selection is then applied: if $f(\mathbf{v}_i)$ is better than $f(\mathbf{x}_i)$, the candidate replaces the source and $\mathrm{trial}_i$ is reset to zero; otherwise, the source is kept and $\mathrm{trial}_i$ is increased by one.
+
+\textbf{Onlooker bee phase.} Each of the $N$ onlooker bees chooses a source $\mathbf{x}_i$ by roulette-wheel selection with probability
+\begin{equation}
+  p_i = \frac{q_i}{\sum_{m=1}^{N} q_m}, \qquad q_i = f_{\max} - f(\mathbf{x}_i) + \varepsilon,
+  \label{eq:abc_probability}
+\end{equation}
+where $f_{\max}$ is the worst objective function value in the current population (the problem is a minimization) and $\varepsilon = 10^{-12}$ avoids a null probability. Shifting the values by $f_{\max}$ keeps the probabilities valid for any sign of the objective. The selected source is improved with the same neighbor generation (Eq.~\ref{eq:abc_neighbor}) and the same greedy selection used by the employed bees, so that promising sources receive more search effort.
+
+\textbf{Scout bee phase.} If a source reaches $\mathrm{trial}_i \geq \mathit{limit}$, it is considered exhausted and its bee becomes a scout, which replaces it with a random position in $[\mathbf{l}, \mathbf{u}]$:
+\begin{equation}
+  x_{i,j} = l_j + r\,(u_j - l_j), \qquad r \sim \mathcal{U}(0, 1).
+  \label{eq:abc_scout}
+\end{equation}
+The best solution found so far is stored at the end of the onlooker phase, before the scouts act, so that it can never be lost.
+
+In this study, ABC was configured with $N = 20$ food sources (and $N = 20$ onlooker bees), $T = 100$ cycles, and $\mathit{limit} = 100$. Since the employed and onlooker phases each evaluate $N$ candidates, each ABC cycle requires approximately $2N$ evaluations of the objective function, twice as many as one iteration of GWO, PSO, or CSA with the same population size. Figure~\ref{fig:FlowChart_ABC} summarizes the workflow of the algorithm.
+
+\begin{figure}[tbhp]
+  \centering
+  \includegraphics[width=.8\linewidth]{ABC/FlowChart_ABC.pdf}
+  \caption{Flowchart of Artificial Bee Colony \cite{cuevas2021matlab}.}
+  \label{fig:FlowChart_ABC}
+\end{figure}
+
 
 
 \subsection*{Crow Search Algorithm (CSA)}
